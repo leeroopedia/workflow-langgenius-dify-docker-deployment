@@ -1,0 +1,70 @@
+# Vector database backend configurations for Dify Docker deployment.
+# Each entry maps to a Docker Compose profile and its required environment variables.
+
+backends:
+  weaviate:
+    description: "Weaviate — open-source vector search engine with GraphQL API"
+    image: "semitechnologies/weaviate:1.27.0"
+    profile: weaviate
+    default: true
+    env_vars:
+      WEAVIATE_ENDPOINT: "http://weaviate:8080"
+      WEAVIATE_API_KEY: ""
+      WEAVIATE_GRPC_ENDPOINT: "grpc://weaviate:50051"
+
+  qdrant:
+    description: "Qdrant — high-performance vector similarity search engine"
+    image: "qdrant/qdrant:latest"
+    profile: qdrant
+    env_vars:
+      QDRANT_URL: "http://qdrant:6333"
+      QDRANT_API_KEY: ""
+      QDRANT_GRPC_ENABLED: "false"
+
+  milvus:
+    description: "Milvus — cloud-native vector database for scalable similarity search"
+    image: "milvusdb/milvus:latest"
+    profile: milvus
+    env_vars:
+      MILVUS_URI: "http://host.docker.internal:19530"
+      MILVUS_DATABASE: ""
+
+  pgvector:
+    description: "pgvector — vector similarity search for PostgreSQL"
+    image: "pgvector/pgvector:pg16"
+    profile: pgvector
+    env_vars:
+      PGVECTOR_HOST: "pgvector"
+      PGVECTOR_PORT: "5432"
+
+  chroma:
+    description: "Chroma — AI-native open-source embedding database"
+    image: "chromadb/chroma:latest"
+    profile: chroma
+    env_vars:
+      CHROMA_HOST: "chroma"
+      CHROMA_PORT: "8000"
+
+  opensearch:
+    description: "OpenSearch — distributed search and analytics suite"
+    image: "opensearchproject/opensearch:latest"
+    profile: opensearch
+    env_vars:
+      OPENSEARCH_HOST: "opensearch"
+      OPENSEARCH_PORT: "9200"
+
+  elasticsearch:
+    description: "Elasticsearch — distributed RESTful search and analytics engine"
+    image: "elasticsearch:8.14.3"
+    profile: elasticsearch
+    env_vars:
+      ELASTICSEARCH_HOST: "elasticsearch"
+      ELASTICSEARCH_PORT: "9200"
+
+  oceanbase:
+    description: "OceanBase — distributed relational database with vector support"
+    image: "oceanbase/oceanbase-ce:latest"
+    profile: oceanbase
+    env_vars:
+      OCEANBASE_VECTOR_HOST: "oceanbase"
+      OCEANBASE_VECTOR_PORT: "2881"
